@@ -1,0 +1,26 @@
+ghdl -a --std=08 .\INL1_KA.vhdl .\INL1_KB.vhdl .\INL1_KC.vhdl .\INL1_KD.vhdl .\INL1_TB.vhd
+ghdl -e --std=08 tb                                                                       
+ghdl -r --std=08 tb --stop-time=50ns --vcd=out.vcd
+
+.\INL1_TB.vhd:83:9:@0ms:(report note):      Starting simulation...
+.\INL1_TB.vhd:84:9:@0ms:(report note): 
+.\INL1_TB.vhd:89:9:@0ms:(report note):      KA:
+.\INL1_TB.vhd:94:13:@2ns:(report note):     KA 1 passed
+.\INL1_TB.vhd:103:13:@4ns:(report note):    KA 2 passed
+.\INL1_TB.vhd:112:13:@6ns:(report note):    KA 3 passed
+.\INL1_TB.vhd:119:9:@6ns:(report note):     KB:
+.\INL1_TB.vhd:124:13:@16ns:(report note):   KB 1 passed
+.\INL1_TB.vhd:139:13:@30ns:(report note):   KB 2 FAILED...!!!
+.\INL1_TB.vhd:148:13:@40ns:(report note):   KB 3 passed
+.\INL1_TB.vhd:155:9:@40ns:(report note):    KC:
+.\INL1_TB.vhd:160:13:@42ns:(report note):   KC 1 passed
+.\INL1_TB.vhd:169:13:@44ns:(report note):   KC 2 passed
+.\INL1_TB.vhd:178:13:@46ns:(report note):   KC 3 passed
+.\INL1_TB.vhd:185:9:@46ns:(report note):    KD:
+.\INL1_TB.vhd:191:13:@48ns:(report note):   KD 1 passed
+.\INL1_TB.vhd:201:13:@50ns:(report note):   KD 2 passed
+.\INL1_TB.vhd:212:13:@50ns:(report note): 
+.\INL1_TB.vhd:213:13:@50ns:(report note):   !!! Handin 1 FAILED atleast tests !!!
+.\INL1_TB.vhd:214:13:@50ns:(report note): 
+.\INL1_TB.vhd:217:9:@50ns:(report note):    Stopping simulation...
+ghdl:info: simulation stopped by --stop-time @50ns
