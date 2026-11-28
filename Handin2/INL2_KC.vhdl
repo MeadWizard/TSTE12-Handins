@@ -13,14 +13,10 @@ ENTITY INL2_KC IS
 
 END ENTITY INL2_KC;
 
--- Behaviour should be an adder that adds A B and C which are 3-bit-inputs.
+-- Behaviour should be an adder that 
+-- adds A B and C which are 3-bit-inputs.
 
 ARCHITECTURE KC OF INL2_KC IS
-
-    signal ia : unsigned(2 downto 0);
-    signal ib : unsigned(2 downto 0);
-    signal ic : unsigned(2 downto 0);
-    signal iy : unsigned(3 downto 0);
 
 	signal carry : bit_vector (3 downto 1);
 
@@ -28,7 +24,7 @@ BEGIN
 
 	-- test3	
 
-	with A(3) & B(1) & C select Y(1) <=  
+	with A(3) & B(1) & C select Y(4) <=  
 		'0' when "000",
 		'0' when "110",
 		'0' when "101",
@@ -42,7 +38,7 @@ BEGIN
 		'0' when "100",
 		'1' when others;
 
-	with A(3+1) & B(1+1) & carry(1) select Y(2) <=  
+	with A(3+1) & B(1+1) & carry(1) select Y(3) <=  
 		'0' when "000",
 		'0' when "110",
 		'0' when "101",
@@ -56,7 +52,7 @@ BEGIN
 		'0' when "100",
 		'1' when others;
 
-	with A(3+1) & B(1+2) & carry(2) select Y(3) <=  
+	with A(3+2) & B(1+2) & carry(2) select Y(2) <=  
 		'0' when "000",
 		'0' when "110",
 		'0' when "101",
@@ -70,9 +66,9 @@ BEGIN
 		'0' when "100",
 		'1' when others;
 
-	y(4) <= carry(3);
+	y(1) <= carry(3);
 
-	/*
+/*
 	-- test2
 	
 	-- https://nandland.com/common-vhdl-conversions/
@@ -82,9 +78,9 @@ BEGIN
 	ib <= unsigned(std_logic_vector(b));
 	ic <= unsigned(std_logic_vector(c));
 	y <= to_bit_vector(to_std_logic_vector(y));
-	*/
+*/
 
-	/*
+/*
 	-- test1
 	
 	iy <= ia + ib + ic;
@@ -131,7 +127,7 @@ BEGIN
 		"1110" when "1110",
 		"1111" when "1111",
 		"0000" when others;
-	*/
+*/
 	
 
 END ARCHITECTURE KC;

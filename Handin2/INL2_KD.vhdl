@@ -13,12 +13,29 @@ ENTITY INL2_KD IS
 
 END ENTITY INL2_KD;
 
--- Behaviour should be a 
+-- Behaviour should be a NEGATIVE EDGE triggered 
+-- shift register with SYNCHRONOUS SET.
 
 ARCHITECTURE KD OF INL2_KD IS
 BEGIN
 
-	--Y <= not (A(4) or A(3) or A(2) or A(1));
+    -- S set, D data, C clk, Q out.
+
+	process(c) -- sens list ignored at synth
+    begin
+
+        if falling_edge(c) then -- never gate a clk
+
+			if s = '1' then
+            	Q <= "111";
+        	end if;
+
+			if s = '0' then
+                Q <= Q(1 downto 0) & D;
+            end if;
+        end if;
+
+    end process;
 
 END ARCHITECTURE KD;
 

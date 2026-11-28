@@ -78,7 +78,7 @@ begin
         tb_C1 <= '0';
         wait for 2 ns;
         tb_C1 <= '1';
-
+        wait for 2 ns;
         if tb_Q1 = "111" then
             report HT & "KA 1 passed";
         else
@@ -91,7 +91,7 @@ begin
         tb_C1 <= '0';
         wait for 2 ns;
         tb_C1 <= '1';
-
+        wait for 2 ns;
         if tb_Q1 = "011" then
             report HT & "KA 2 passed";
         else
@@ -103,7 +103,7 @@ begin
         tb_C1 <= '0';
         wait for 2 ns;
         tb_C1 <= '1';
-
+        wait for 2 ns;
         if tb_Q1 = "111" then
             report HT & "KA 3 passed";
         else
@@ -151,7 +151,8 @@ begin
 
         tb_C2 <= '0';
         wait for 2 ns;
-        tb_C2 <= '1';    
+        tb_C2 <= '1';  
+        wait for 2 ns;  
         if tb_Q2 = "0011" then
             report HT & "KB 4 passed";
         else
@@ -160,6 +161,7 @@ begin
         end if;
 
         tb_R2 <= '1';
+        wait for 2 ns;
         if tb_Q2 = "0000" then
             report HT & "KB 5 passed";
         else
@@ -171,10 +173,10 @@ begin
         report HT & "KC:";
 
         wait for 2 ns;
-
         tb_A3 <= "010";
         tb_B3 <= "011";
         tb_C3 <= '1';
+        wait for 2 ns;
         if tb_Y3 = "0110" then
             report HT & "KC 1 passed";
         else
@@ -183,10 +185,10 @@ begin
         end if;
         
         wait for 2 ns;
-
         tb_A3 <= "110";
         tb_B3 <= "010";
         tb_C3 <= '0';
+        wait for 2 ns;
         if tb_Y3 = "1000" then
             report HT & "KC 2 passed";
         else
@@ -195,10 +197,10 @@ begin
         end if;
 
         wait for 2 ns;
-
         tb_A3 <= "111";
         tb_B3 <= "111";
         tb_C3 <= '1';
+        wait for 2 ns;
         if tb_Y3 = "1111" then
             report HT & "KC 3 passed";
         else
@@ -209,26 +211,51 @@ begin
         --- INL2_KD ---
         report HT & "KD:";
         
+        if tb_Q4 = "000" then
+            report HT & "Signal Q is 000";
+        else
+            report HT & "Bad bad not good";
+            passed := FALSE;
+        end if;
         wait for 2 ns;
         tb_S4 <= '0';
-        tb_D4 <= '0';
+        tb_D4 <= '1';
+        tb_C4 <= '1';
+        wait for 2 ns;
         tb_C4 <= '0';
         wait for 2 ns;
-        if tb_Q4 = "000" then
+        if tb_Q4 = "001" then
             report HT & "KD 1 passed";
         else
             report HT & "KD 1 FAILED...!!!";
             passed := FALSE;
         end if;
 
+        wait for 2 ns;
         tb_S4 <= '0';
         tb_D4 <= '0';
+        tb_C4 <= '1';
+        wait for 2 ns;
         tb_C4 <= '0';
         wait for 2 ns;
-        if tb_Q4 = "000" then
+        if tb_Q4 = "010" then
             report HT & "KD 2 passed";
         else
             report HT & "KD 2 FAILED...!!!";
+            passed := FALSE;
+        end if;
+
+        wait for 2 ns;
+        tb_S4 <= '1';
+        tb_D4 <= '0';
+        tb_C4 <= '1';
+        wait for 2 ns;
+        tb_C4 <= '0';
+        wait for 2 ns;
+        if tb_Q4 = "111" then
+            report HT & "KD 3 passed";
+        else
+            report HT & "KD 3 FAILED...!!!";
             passed := FALSE;
         end if;
 
