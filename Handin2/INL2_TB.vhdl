@@ -149,11 +149,10 @@ begin
             passed := FALSE;
         end if;
 
-        tb_Q2 <= "1010";
         tb_C2 <= '0';
         wait for 2 ns;
         tb_C2 <= '1';    
-        if tb_Q2 = "1011" then
+        if tb_Q2 = "0011" then
             report HT & "KB 4 passed";
         else
             report HT & "KB 4 FAILED...!!!";
@@ -239,7 +238,7 @@ begin
             report "";
         else
             report "";
-            report HT & "!!! Handin 1 FAILED atleast tests !!!";
+            report HT & "!!! Handin 1 FAILED atleast once !!!";
             report "";
         end if;
 

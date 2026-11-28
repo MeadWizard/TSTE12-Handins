@@ -211,7 +211,7 @@ begin
             report "";
         else
             report "";
-            report HT & "!!! Handin 1 FAILED atleast tests !!!";
+            report HT & "!!! Handin 1 FAILED atleast once !!!";
             report "";
         end if;
 

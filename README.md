@@ -4,7 +4,7 @@ I varje Handin-mapp finns källkoden för varje deluppgift (INLX_KX),
 en testbänk (INLX_TB) och 
 teori-svar (INLX_TheoryAnswers). 
 
-För att köra tester kör ```./test.ps1``` (windows powershell script) i vardera handin-mapp. 
+För att köra tester kör ```./test.ps1``` (windows powershell script) i vardera handin-mapp. Jag orkade inte göra en makefile.
 
 Inspektera vågform genom att öppna out.vcd med Surfer (finns som vscode extension).
 
@@ -20,7 +20,7 @@ winget install -e --id ghdl.ghdl.ucrt64.mcode
 Ladda ner GHDL på Ubuntu/Debian: 
 ```
 sudo apt update
-sudo apt install GHDL gtkwave
+sudo apt install GHDL
 ```
 
 Ladda ner GHDL på Arch:

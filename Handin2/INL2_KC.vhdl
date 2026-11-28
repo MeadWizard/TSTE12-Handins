@@ -22,9 +22,72 @@ ARCHITECTURE KC OF INL2_KC IS
     signal ic : unsigned(2 downto 0);
     signal iy : unsigned(3 downto 0);
 
+	signal carry : bit_vector (3 downto 1);
+
 BEGIN
 
-    iy <= ia + ib + ic;
+	-- test3	
+
+	with A(3) & B(1) & C select Y(1) <=  
+		'0' when "000",
+		'0' when "110",
+		'0' when "101",
+		'0' when "011",
+		'1' when others;
+
+	with A(3) & B(1) & C select carry(1) <=  
+		'0' when "000",
+		'0' when "001",
+		'0' when "010",
+		'0' when "100",
+		'1' when others;
+
+	with A(3+1) & B(1+1) & carry(1) select Y(2) <=  
+		'0' when "000",
+		'0' when "110",
+		'0' when "101",
+		'0' when "011",
+		'1' when others;
+
+	with A(3+1) & B(1+1) & carry(1) select carry(2) <=  
+		'0' when "000",
+		'0' when "001",
+		'0' when "010",
+		'0' when "100",
+		'1' when others;
+
+	with A(3+1) & B(1+2) & carry(2) select Y(3) <=  
+		'0' when "000",
+		'0' when "110",
+		'0' when "101",
+		'0' when "011",
+		'1' when others;
+
+	with A(3+2) & B(1+2) & carry(2) select carry(3) <=  
+		'0' when "000",
+		'0' when "001",
+		'0' when "010",
+		'0' when "100",
+		'1' when others;
+
+	y(4) <= carry(3);
+
+	/*
+	-- test2
+	
+	-- https://nandland.com/common-vhdl-conversions/
+	
+	iy <= ia + ib + ic;
+	ia <= unsigned(std_logic_vector(a));
+	ib <= unsigned(std_logic_vector(b));
+	ic <= unsigned(std_logic_vector(c));
+	y <= to_bit_vector(to_std_logic_vector(y));
+	*/
+
+	/*
+	-- test1
+	
+	iy <= ia + ib + ic;
 
 	with A select iA <= 
 		"000" when "000",
@@ -66,7 +129,10 @@ BEGIN
 		"1100" when "1100",
 		"1101" when "1101",
 		"1110" when "1110",
-		"1111" when "1111";
+		"1111" when "1111",
+		"0000" when others;
+	*/
+	
 
 END ARCHITECTURE KC;
 
