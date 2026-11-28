@@ -1,4 +1,5 @@
-A2
-B3
-C3 eller 4
-D3
+A:2
+B:3
+C:4 
+(https://www.vhdl-online.de/vhdl_reference_93/predefined_attributes?s[]=signal&s[]=attribute)
+D:3
