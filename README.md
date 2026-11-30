@@ -1,3 +1,5 @@
+Detta är en samling hemläxor från kursen TSTE12 Design of Digital Systems / Konstruktion av digitala system som för mig går HT2 2026.
+
 ## Förklaring
 
 I varje Handin-mapp finns källkoden för varje deluppgift (INLX_KX), 
