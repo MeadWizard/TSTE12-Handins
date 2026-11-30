@@ -31,7 +31,8 @@ BEGIN
         	end if;
 
 			if s = '0' then
-                Q <= Q(1 downto 0) & D;
+                -- Q <= Q(1 downto 0) & D; -- left shift
+                Q <= D & Q(2 downto 1); -- right shift
             end if;
         end if;
 

@@ -224,7 +224,7 @@ begin
         wait for 2 ns;
         tb_C4 <= '0';
         wait for 2 ns;
-        if tb_Q4 = "001" then
+        if tb_Q4 = "100" then
             report HT & "KD 1 passed";
         else
             report HT & "KD 1 FAILED...!!!";
