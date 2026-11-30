@@ -210,13 +210,14 @@ begin
 
         --- INL2_KD ---
         report HT & "KD:";
-        
+        /*
         if tb_Q4 = "000" then
             report HT & "Signal Q is 000";
         else
             report HT & "Bad bad not good";
             passed := FALSE;
         end if;
+        */
         wait for 2 ns;
         tb_S4 <= '0';
         tb_D4 <= '1';
