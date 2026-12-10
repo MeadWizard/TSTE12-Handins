@@ -262,11 +262,11 @@ begin
 
         if passed then
             report "";
-            report HT & "!!! Handin 1 PASSED all tests !!!";
+            report HT & "!!! Handin 2 PASSED all tests !!!";
             report "";
         else
             report "";
-            report HT & "!!! Handin 1 FAILED atleast once !!!";
+            report HT & "!!! Handin 2 FAILED atleast once !!!";
             report "";
         end if;
 

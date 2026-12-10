@@ -16,15 +16,15 @@ END ENTITY INL3_KB;
 
 ARCHITECTURE KB OF INL3_KB IS
 
-    signal A1 : bit;
-    signal A2 : bit;
-    signal A3 : bit;
+    signal A1 : bit := '0';
+    signal A2 : bit := '0';
+    signal A3 : bit := '0';
 
 BEGIN
 
     Q <= A3;
 
-	process(A,R,C) -- sens list ignored at synth
+	process(C, R) -- sens list ignored at synth
     begin
         
         if r = '1' then
@@ -34,7 +34,7 @@ BEGIN
         elsif rising_edge(c) then -- never gate a clk
             A1 <= A;
             A2 <= A1;
-            A3 <= A1 and A2;
+            A3 <= A and A1; -- jag avlider om 17 sekunder
         end if;
 
     end process;

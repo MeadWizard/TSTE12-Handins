@@ -19,13 +19,23 @@ architecture a of tb3 is
     signal tb_B2 : bit;
     signal tb_Q2 : bit;
 
+    constant testdata_len : integer := 49-1;
+    signal tb_C2_testdata : bit_vector(testdata_len downto 0);
+    signal tb_R2_testdata : bit_vector(testdata_len downto 0);
+    signal tb_A2_testdata : bit_vector(testdata_len downto 0);
+    signal tb_Q2_testdata : bit_vector(testdata_len downto 0);
+
     signal tb_A3 : STD_LOGIC;
     signal tb_B3 : STD_LOGIC;
     signal tb_C3 : STD_LOGIC;
     signal tb_Y3 : STD_LOGIC;
 
-    signal tb_A4 : bit;
-    signal tb_Y4 : bit;
+    signal tb_A4_4ns : bit;
+    signal tb_Y4_4ns : bit;
+    signal tb_A4_5ns : bit;
+    signal tb_Y4_5ns : bit;
+    constant tb_Del4_4ns : time := 4 ns;
+    constant tb_Del4_5ns : time := 5 ns;
 
     component INL3_KA is
 		port(		
@@ -37,7 +47,7 @@ architecture a of tb3 is
             );
 	end component;
 
-     component INL3_KB is
+    component INL3_KB is
 		port(		
 			C : in bit;
             R : in bit;
@@ -47,7 +57,7 @@ architecture a of tb3 is
 			);
 	end component;
 
-     component INL3_KC is
+    component INL3_KC is
 		port(		
 			A : in STD_LOGIC;  
             B : in STD_LOGIC;
@@ -57,10 +67,13 @@ architecture a of tb3 is
 	end component;
 
     component INL3_KD is
-		port(		
-			A : in bit;
-            Y : out bit 
-			);
+        generic (
+        del : time := 3 ns
+        );
+        port (
+		A : in bit;
+        Y : out bit 
+	    );
 	end component;
 
 begin
@@ -68,19 +81,17 @@ begin
     process 
 
         variable passed : BOOLEAN;
-        -- variable generic Del : in time;
-        -- variable generic Del : in time;
 
     begin
         
-        report " " & HT & "Starting simulation...";
+        report " " & HT & HT & "Starting simulation...";
         passed := TRUE;
 
 
 
         --- INL3_KA ---
         report "";
-        report " " & HT & "KA:";
+        report "  " & HT & "KA:";
 
         tb_U1 <= '1';
         tb_L1 <= '1';
@@ -90,9 +101,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "0110" then
-            report HT & "KA 1 passed";
+            report HT & "KA 1" & HT & "pass";
         else
-            report HT & "KA 1 FAILED...!!!";
+            report HT & "KA 1" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -106,9 +117,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "1010" then
-            report HT & "KA 1+ passed";
+            report HT & "KA 1+" & HT & "pass";
         else
-            report HT & "KA 1+ FAILED...!!!";
+            report HT & "KA 1+" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -122,9 +133,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "1001" then
-            report HT & "KA 2 passed";
+            report HT & "KA 2" & HT & "pass";
         else
-            report HT & "KA 2 FAILED...!!!";
+            report HT & "KA 2" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -138,9 +149,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "1100" then
-            report HT & "KA 1++ passed";
+            report HT & "KA 1++" & HT & "pass";
         else
-            report HT & "KA 1++ FAILED...!!!";
+            report HT & "KA 1++" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -154,9 +165,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "1101" then
-            report HT & "KA 3 passed";
+            report HT & "KA 3" & HT & "pass";
         else
-            report HT & "KA 3 FAILED...!!!";
+            report HT & "KA 3" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -170,9 +181,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "1111" then
-            report HT & "KA 1+++ passed";
+            report HT & "KA 1+++" & HT & "pass";
         else
-            report HT & "KA 1+++ FAILED...!!!";
+            report HT & "KA 1+++" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -186,9 +197,9 @@ begin
         tb_C1 <= '1';
         wait for 2 ns;
         if tb_Q1 = "0000" then
-            report HT & "KA 3 passed";
+            report HT & "KA 3" & HT & "pass";
         else
-            report HT & "KA 3 FAILED...!!!";
+            report HT & "KA 3" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -197,7 +208,28 @@ begin
         --- INL3_KB ---
         report "";
         report HT & "KB:";
-        report HT & "[OBS: EJ KLAR]";
+
+        tb_C2_testdata <= "0110011001100110011001100110011001100110011001100";
+        tb_R2_testdata <= "1111110000000000000000000000000000001100000000000";
+        tb_A2_testdata <= "1111110000101101110111110001000111001101111111001";
+        tb_B2 <= '0';
+        tb_Q2_testdata <= "0000000000000000001000001000000000000000000000110";
+
+        for i in 0 to testdata_len loop
+                tb_C2 <= tb_C2_testdata(i);
+                tb_R2 <= tb_R2_testdata(i);
+                tb_A2 <= tb_A2_testdata(i);
+                if tb_Q2 = tb_Q2_testdata(i) then
+                    NULL;
+                    -- report HT & integer'image(i) & ":" & HT & "pass"; 
+                    -- i är en integer och datatype'image(signal) ger utskrift.
+                    -- https://electronics.stackexchange.com/questions/516296/printing-the-value-of-a-signal
+                else
+                    report HT & "KB " & integer'image(i) & HT & "FAIL...!!!";
+                    passed := FALSE;
+                end if;    
+                wait for 1 ns;
+        end loop;
 
         tb_C2 <= '0';
         tb_R2 <= '0';
@@ -224,9 +256,9 @@ begin
         wait for 2 ns;
 
         if tb_Q2 = '1' then
-            report HT & "KB 1 passed";
+            report HT & "KB " & integer'image(testdata_len+1) & HT & "pass";
         else
-            report HT & "KB 1 FAILED...!!!";
+            report HT & "KB " & integer'image(testdata_len+1) & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -241,9 +273,9 @@ begin
         tb_C3 <= '1';
         wait for 2 ns;
         if tb_Y3 = '1' then
-            report HT & "KC 1 passed";
+            report HT & "KC 1" & HT & "pass";
         else
-            report HT & "KC 1 FAILED...!!!";
+            report HT & "KC 1" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
         
@@ -254,9 +286,9 @@ begin
         tb_C3 <= '0';
         wait for 2 ns;
         if tb_Y3 = 'X' then -- Detta kan omöjligt vara rätt
-            report HT & "KC 2 passed";
+            report HT & "KC 2" & HT & "pass";
         else
-            report HT & "KC 2 FAILED...!!!";
+            report HT & "KC 2" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -267,9 +299,9 @@ begin
         tb_C3 <= 'L';
         wait for 2 ns;
         if tb_Y3 = 'L' then
-            report HT & "KC 3 passed";
+            report HT & "KC 3" & HT & "pass";
         else
-            report HT & "KC 3 FAILED...!!!";
+            report HT & "KC 3" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
@@ -278,51 +310,50 @@ begin
         --- INL3_KD ---
         report "";
         report HT & "KD:";
-        report HT & "[OBS: EJ KLAR]";
 
-        -- LÄGG TILL GENEREIC: DEL ???
-        tb_A4 <= '1'; -- EJ KLAR
+        tb_A4_4ns <= '1'; -- EJ KLAR
         wait for 15 ns;
-        tb_A4 <= '0';
+        tb_A4_4ns <= '0';
         wait for 4 ns;
-        if tb_Y4 = '1' then
-            report HT & "KD 1 passed";
+        if tb_Y4_4ns = '1' then
+            report HT & "KD 1" & HT & "pass";
         else
-            report HT & "KD 1 FAILED...!!!";
+            report HT & "KD 1" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
 
 
-        -- LÄGG TILL GENEREIC: DEL ???
-        tb_A4 <= '0'; 
+        tb_A4_5ns <= '0'; 
         wait for 6 ns;
-        tb_A4 <= '1';
+        tb_A4_5ns <= '1';
         wait for 2 ns;
-        tb_A4 <= '0';
-        if tb_Y4 = '1' then
-            report HT & "KD 2 passed";
+        tb_A4_5ns <= '0';
+        if tb_Y4_5ns = '1' then
+            report HT & "KD 2" & HT & "pass";
         else
-            report HT & "KD 2 FAILED...!!!";
+            report HT & "KD 2" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
         wait for 3 ns;
-        if tb_Y4 = '1' then
-            report HT & "KD 2+ passed";
+        if tb_Y4_5ns = '1' then
+            report HT & "KD 2+" & HT & "pass";
         else
-            report HT & "KD 2+ FAILED...!!!";
+            report HT & "KD 2+" & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
 
+        
 
+        -----------------------------------
 
         if passed then
             report "";
-            report HT & "!!! Handin 1 PASSED all tests !!!";
+            report HT & "Handin3 PASSED all tests.";
             report "";
         else
             report "";
-            report HT & "!!! Handin 1 FAILED atleast once !!!";
+            report HT & "Handin3 FAILED!!!";
             report "";
         end if;
 
@@ -357,10 +388,22 @@ begin
         Y => tb_Y3
     );
 
-    UUT4 : INL3_KD
+    UUT4_4NS : INL3_KD
+    generic map(
+        del => tb_del4_4ns
+    )
     port map(
-        A => tb_A4,
-        Y => tb_Y4
+        A => tb_A4_4ns,
+        Y => tb_Y4_4ns
+    );
+    
+    UUT4_5NS : INL3_KD
+    generic map(
+        del => tb_del4_5ns 
+    )
+    port map(
+        A => tb_A4_5ns,
+        Y => tb_Y4_5ns
     );
 
 end architecture;

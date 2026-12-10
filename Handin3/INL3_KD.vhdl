@@ -4,9 +4,12 @@ USE ieee.numeric_std.all;
 
 ENTITY INL3_KD IS
 
+    generic (
+        del : time := 3 ns
+    );
+
     port (
 		A : in bit;
-        -- Del : in time;
         Y : out bit 
 	);
 
@@ -17,7 +20,7 @@ END ENTITY INL3_KD;
 ARCHITECTURE KD OF INL3_KD IS
 BEGIN
 	
-    Y <= not A after 8 ns;
+    Y <= not A after del;
 
 END ARCHITECTURE KD;
 

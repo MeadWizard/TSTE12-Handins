@@ -6,7 +6,7 @@ I varje Handin-mapp finns källkoden för varje deluppgift (INLX_KX),
 en testbänk (INLX_TB) och 
 teori-svar (INLX_TheoryAnswers). 
 
-För att köra tester kör ```./test.ps1``` (windows powershell script) i vardera handin-mapp. Jag orkade inte göra en makefile.
+För att köra tester kör ```./run_tests.ps1``` (windows powershell script) eller ```./run_tests.sh``` i vardera handin-mapp. Jag orkade inte göra en makefile.
 
 Inspektera vågform genom att öppna out.vcd med Surfer (finns som vscode extension).
 
