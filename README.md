@@ -12,6 +12,14 @@ Inspektera vågform genom att öppna out.vcd med Surfer (finns som vscode extens
 
 Det finns också resultatet av en testkörning (tb_result.txt).
 
+## Ladda ner GHDL och VSCode-extensions
+
+Om du klonat repot, kan du köra följande för alla ladda ner rätt saker:
+``` 
+./windows_setup_downloads.ps1
+```
+om du har VSCode det vill säga.
+
 ## GHDL
 
 Ladda ner GHDL på [Windows](https://winstall.app/apps/ghdl.ghdl.ucrt64.mcode):
@@ -35,9 +43,13 @@ Verfiera med
 ghdl --version
 ```
 
-## Surfer
+## VSCode-extensions
 
-Ladda ner Surfer i VSCode:
+Ladda ner Surfer med fler i VSCode:
 ```
-code --install-extension surfer-project.surfer
+code --install-extension puorc.awesome-vhdl         # vhdl syntax highlight
+code --install-extension surfer-project.surfer      # waveform viewer
+code --install-extension nachocab.pdf-dark-mode     # pdf darkmode
+code --install-extension ms-vscode.powershell       # powershell syntax highlight
+code --install-extension cianray.mistletoe-theme    # tema
 ```
