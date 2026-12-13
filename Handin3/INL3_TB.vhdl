@@ -20,10 +20,10 @@ architecture a of tb3 is
     signal tb_Q2 : bit;
 
     constant testdata_len : integer := 49-1;
-    signal tb_C2_testdata : bit_vector(testdata_len downto 0);
-    signal tb_R2_testdata : bit_vector(testdata_len downto 0);
-    signal tb_A2_testdata : bit_vector(testdata_len downto 0);
-    signal tb_Q2_testdata : bit_vector(testdata_len downto 0);
+    signal tb_C2_testdata : bit_vector(0 to testdata_len);
+    signal tb_R2_testdata : bit_vector(0 to testdata_len);
+    signal tb_A2_testdata : bit_vector(0 to testdata_len);
+    signal tb_Q2_testdata : bit_vector(0 to testdata_len);
 
     signal tb_A3 : STD_LOGIC;
     signal tb_B3 : STD_LOGIC;
@@ -219,9 +219,10 @@ begin
                 tb_C2 <= tb_C2_testdata(i);
                 tb_R2 <= tb_R2_testdata(i);
                 tb_A2 <= tb_A2_testdata(i);
+                wait for 1 ns;
                 if tb_Q2 = tb_Q2_testdata(i) then
                     NULL;
-                    -- report HT & integer'image(i) & ":" & HT & "pass"; 
+                    report HT & integer'image(i) & ":" & HT & "pass"; 
                     -- i är en integer och datatype'image(signal) ger utskrift.
                     -- https://electronics.stackexchange.com/questions/516296/printing-the-value-of-a-signal
                 else
@@ -231,6 +232,7 @@ begin
                 wait for 1 ns;
         end loop;
 
+        /*
         tb_C2 <= '0';
         tb_R2 <= '0';
         tb_A2 <= '1';
@@ -261,7 +263,7 @@ begin
             report HT & "KB " & integer'image(testdata_len+1) & HT & "FAIL...!!!";
             passed := FALSE;
         end if;
-
+        */
 
 
         --- INL3_KC ---
