@@ -16,7 +16,7 @@ architecture a of tb3 is
     signal tb_C2 : bit;
     signal tb_R2 : bit;
     signal tb_A2 : bit;
-    signal tb_B2 : bit;
+    --signal tb_B2 : bit;
     signal tb_Q2 : bit;
 
     constant testdata_len : integer := 49-1;
@@ -52,7 +52,7 @@ architecture a of tb3 is
 			C : in bit;
             R : in bit;
             A : in bit;
-            B : in bit;
+            --B : in bit;
             Q : out bit  
 			);
 	end component;
@@ -212,7 +212,7 @@ begin
         tb_C2_testdata <= "0110011001100110011001100110011001100110011001100";
         tb_R2_testdata <= "1111110000000000000000000000000000001100000000000";
         tb_A2_testdata <= "1111110000101101110111110001000111001101111111001";
-        tb_B2 <= '0';
+        --tb_B2 <= '0';
         tb_Q2_testdata <= "0000000000000000001000001000000000000000000000110";
 
         for i in 0 to testdata_len loop
@@ -222,7 +222,7 @@ begin
                 wait for 1 ns;
                 if tb_Q2 = tb_Q2_testdata(i) then
                     NULL;
-                    report HT & integer'image(i) & ":" & HT & "pass"; 
+                    report HT & "KB " & integer'image(i) & HT & "pass"; 
                     -- i är en integer och datatype'image(signal) ger utskrift.
                     -- https://electronics.stackexchange.com/questions/516296/printing-the-value-of-a-signal
                 else
@@ -378,7 +378,7 @@ begin
         C => tb_C2,
         R => tb_R2,
         A => tb_A2,
-        B => tb_B2,
+        --B => tb_B2,
         Q => tb_Q2
     );
 

@@ -8,7 +8,7 @@ ENTITY INL3_KB IS
 		C : in bit;
 		R : in bit;
         A : in bit;
-        B : in bit;
+        --B : in bit;
         Q : out bit 
 	);
 
